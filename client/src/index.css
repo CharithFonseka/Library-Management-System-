@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply min-h-screen font-sans antialiased text-slate-800;
+    background: linear-gradient(180deg, #f5f7fb 0%, #eef1f8 50%, #f0f2f6 100%);
+  }
+  ::selection {
+    @apply bg-brand-200 text-brand-900;
+  }
+  :where(a, button, input, select, textarea, summary):focus-visible {
+    @apply outline-none ring-2 ring-brand-500/50 ring-offset-2 ring-offset-[#f0f2f6];
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8;
+  }
+  .card-elevated {
+    @apply rounded-2xl border border-slate-200/80 bg-white/90 shadow-card backdrop-blur-sm;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-slate-800 shadow-sm transition
+      placeholder:text-slate-400
+      focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200/60;
+  }
+  .label-text {
+    @apply mb-1.5 block text-sm font-medium text-slate-600;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-slate-800 to-slate-900 px-5 py-2.5 text-sm font-medium text-white shadow-sm transition
+      hover:from-slate-700 hover:to-slate-800 hover:shadow
+      focus:outline-none focus:ring-2 focus:ring-slate-400/40
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition
+      hover:border-slate-300 hover:bg-slate-50
+      focus:outline-none focus:ring-2 focus:ring-slate-200
+      disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .section-title {
+    @apply font-display text-lg font-semibold tracking-tight text-slate-900;
+  }
+  .link-on-light {
+    @apply font-medium text-brand-800 underline decoration-brand-200/90 underline-offset-[3px] transition hover:decoration-brand-500;
+  }
+  .skip-to-main {
+    @apply absolute left-4 top-0 z-[60] -translate-y-[120%] rounded-b-lg bg-white px-3 py-2 text-sm font-semibold text-brand-900 shadow-md transition focus:top-3 focus:translate-y-0 focus:outline-none focus:ring-2 focus:ring-brand-500;
+  }
+}
